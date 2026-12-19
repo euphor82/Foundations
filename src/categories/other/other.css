@@ -3,6 +3,27 @@
 
 .rp-intro { font-size: 14px; color: var(--ink-soft); margin: 0 2px 10px; line-height: 1.5; }
 
+/* Other menu (list of items) */
+.om-list { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.om-item {
+  display: flex; align-items: center; gap: 12px; text-decoration: none;
+  background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--gold);
+  border-radius: 12px; padding: 12px 14px; box-shadow: var(--shadow);
+}
+.om-item:active { background: color-mix(in srgb, var(--gold) 6%, var(--card)); }
+.om-icon {
+  flex: 0 0 auto; width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center;
+  font-size: 20px; background: color-mix(in srgb, var(--gold) 13%, var(--card));
+}
+.om-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.om-title { font-family: var(--serif); font-size: 15.5px; font-weight: 700; color: var(--ink); }
+.om-sub { font-size: 12px; color: var(--muted); }
+.om-chev { flex: 0 0 auto; color: var(--gilt); font-size: 18px; }
+
+/* back to the Other menu */
+.rp-back { display: inline-block; margin: 4px 0 6px; font-size: 13px; font-weight: 700; color: var(--gold); text-decoration: none; }
+.rp-back:active { opacity: .7; }
+
 /* plan-length selector */
 .rp-plans { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 2px 0 14px; }
 .rp-plan {
@@ -47,7 +68,10 @@
   background: color-mix(in srgb, var(--gold) 5%, transparent); border-radius: 0 8px 8px 0;
 }
 .rp-ptext { margin: 4px 0 6px; font-family: var(--serif); font-size: 16px; color: var(--ink); line-height: 1.65; }
-.rp-pref { display: block; padding-bottom: 4px; font-size: 11px; font-weight: 700; letter-spacing: .3px; color: var(--gold); }
+.rp-pref { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 4px; }
+.rp-pref > span { font-size: 11px; font-weight: 700; letter-spacing: .3px; color: var(--gold); }
+.rp-esv { font-size: 11px; font-weight: 700; color: var(--muted); text-decoration: none; white-space: nowrap; }
+.rp-esv:active { color: var(--gold); }
 .rp-reflect { margin: 0 0 12px; font-size: 14.5px; color: var(--ink-soft); line-height: 1.55; }
 .rp-extra { background: color-mix(in srgb, var(--muted) 7%, transparent); border-radius: 10px; padding: 10px 12px; margin-top: 8px; }
 .rp-extra p { margin: 3px 0 0; font-size: 14px; color: var(--ink); line-height: 1.5; }

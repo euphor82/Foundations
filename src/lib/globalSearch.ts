@@ -103,7 +103,7 @@ const INDEX: SearchResult[] = [
   })),
   ...OTHER_PLANS.map((p) => ({
     section: 'Other', label: `Christmas Reading Plan — ${p.name}`, sub: p.length,
-    to: '/other', hay: lc('christmas reading plan advent family devotional table', p.name, p.length, p.blurb, p.readings.map((r) => r.theme).join(' ')),
+    to: '/other?item=christmas', hay: lc('christmas reading plan advent family devotional table', p.name, p.length, p.blurb, p.readings.map((r) => r.theme).join(' ')),
   })),
 ]
 
