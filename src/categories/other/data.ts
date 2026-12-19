@@ -1,0 +1,213 @@
+export interface Reading {
+  /** Day label, e.g. "Dec 1" or "" for single-sitting segments. */
+  label?: string
+  /** Theme title for the reading. */
+  theme: string
+  /** One or more passage references (each embedded from VERSES). */
+  refs: string[]
+  /** One- or two-sentence setup. */
+  reflection: string
+  /** A family discussion question. */
+  question: string
+  /** A short closing prayer. */
+  prayer: string
+}
+
+export interface ReadingPlan {
+  id: string
+  name: string
+  /** Short length/time descriptor shown on the chip and header. */
+  length: string
+  /** A sentence on who it's for and how long it runs. */
+  blurb: string
+  readings: Reading[]
+}
+
+export const OTHER_INTRO =
+  'Extra and seasonal resources. First up: a Christmas reading plan to read together at the table — pick a length that fits your family.'
+
+export const CHRISTMAS_INTRO =
+  'Walk through the Christmas story together. Choose a pace below — the whole of December, one week, a single Christmas Eve sitting, or a short Christmas-morning reading. Each day has the passage to read aloud, a thought, a question to talk over, and a short prayer.'
+
+export const PLANS: ReadingPlan[] = [
+  {
+    id: 'december',
+    name: 'All of December',
+    length: '24 days · Dec 1–24',
+    blurb: 'A short reading each evening from December 1 to Christmas Eve — from the first promise, through the prophets, to the night Jesus was born.',
+    readings: [
+      { label: 'Dec 1', theme: 'In the Beginning', refs: ['Genesis 1:1-5'],
+        reflection: 'Before the manger, there was the Maker. The same God who spoke light into the dark would one day step into our darkness himself.',
+        question: 'What are some of your favorite things God made?',
+        prayer: 'Thank You, God, for making the world and for making each of us. Amen.' },
+      { label: 'Dec 2', theme: 'The First Promise', refs: ['Genesis 3:14-15'],
+        reflection: 'The moment people first turned from God, He promised a rescuer — one of the woman’s children who would crush the serpent. Christmas is that promise kept.',
+        question: 'Why do you think the world needed a rescuer?',
+        prayer: 'Thank You, Lord, that even when we fail, You already had a plan to save us. Amen.' },
+      { label: 'Dec 3', theme: 'A Blessing for the World', refs: ['Genesis 12:1-3'],
+        reflection: 'God promised Abraham that through his family the whole world would be blessed. That blessing has a name: Jesus.',
+        question: 'How could our family be a blessing to someone this Christmas?',
+        prayer: 'Lord, make our family a blessing to the people around us. Amen.' },
+      { label: 'Dec 4', theme: 'A King from Judah', refs: ['Genesis 49:10'],
+        reflection: 'Jacob foretold a ruler from Judah’s line to whom the nations would belong — a hint, centuries early, of King Jesus.',
+        question: 'What makes Jesus different from any other king or leader?',
+        prayer: 'Jesus, You are the King worth following. Help us follow You. Amen.' },
+      { label: 'Dec 5', theme: 'A Star Will Rise', refs: ['Numbers 24:17'],
+        reflection: 'Even a reluctant prophet saw it: a star and a scepter would come from Israel. Years later, a star would lead wise men to a child.',
+        question: 'What do you think the wise men felt as they followed the star?',
+        prayer: 'Lead us to Jesus, Lord, just as You led the wise men. Amen.' },
+      { label: 'Dec 6', theme: 'A Throne Forever', refs: ['2 Samuel 7:12-16'],
+        reflection: 'God promised King David a descendant whose kingdom would never end. Jesus is that forever King.',
+        question: 'What would it be like to have a king who rules with perfect love?',
+        prayer: 'Thank You, God, for keeping Your promises across hundreds of years. Amen.' },
+      { label: 'Dec 7', theme: 'A Child Is Born', refs: ['Isaiah 9:6-7'],
+        reflection: 'Seven hundred years before the first Christmas, Isaiah named the coming child: Wonderful Counselor, Mighty God, Everlasting Father, Prince of Peace.',
+        question: 'Which of Jesus’ names is your favorite, and why?',
+        prayer: 'Jesus, You are our Mighty God and Prince of Peace. We praise You. Amen.' },
+      { label: 'Dec 8', theme: 'A Branch from Jesse', refs: ['Isaiah 11:1-5'],
+        reflection: 'From a family tree that looked cut down, a new branch would grow — a king full of God’s Spirit who judges with justice.',
+        question: 'What does it look like to treat people fairly, the way Jesus does?',
+        prayer: 'Holy Spirit, fill us the way You filled Jesus. Amen.' },
+      { label: 'Dec 9', theme: 'God With Us', refs: ['Isaiah 7:14'],
+        reflection: 'The sign would be a virgin’s son named Immanuel — “God with us.” At Christmas, God came near.',
+        question: 'What’s the difference between knowing about God and knowing God is with you?',
+        prayer: 'Immanuel, thank You for being God with us. Amen.' },
+      { label: 'Dec 10', theme: 'Comfort Is Coming', refs: ['Isaiah 40:1-5'],
+        reflection: 'A voice would cry out to prepare the way for the Lord. Hope was on its way for a tired, waiting people.',
+        question: 'When is a time you had to wait a long while for something good?',
+        prayer: 'Lord, help us wait for You with hope. Amen.' },
+      { label: 'Dec 11', theme: 'Born in Bethlehem', refs: ['Micah 5:2-4'],
+        reflection: 'The tiny town of Bethlehem was chosen as the birthplace of a ruler whose origins are ancient — the Shepherd of Israel.',
+        question: 'Why do you think God chose a small, ordinary town?',
+        prayer: 'Thank You, God, for doing great things through small and ordinary places. Amen.' },
+      { label: 'Dec 12', theme: 'Why He Came', refs: ['Isaiah 53:4-6'],
+        reflection: 'The baby in the manger was born to carry our sorrows and our sin. The cradle already points to the cross.',
+        question: 'What does it mean that Jesus took our place?',
+        prayer: 'Jesus, thank You for loving us enough to carry what we never could. Amen.' },
+      { label: 'Dec 13', theme: 'A Messenger Is Promised', refs: ['Malachi 3:1'],
+        reflection: 'God promised to send a messenger to prepare the way before the Lord came to His people.',
+        question: 'How can we “prepare the way” for Jesus in our hearts this Christmas?',
+        prayer: 'Prepare our hearts, Lord, to welcome You. Amen.' },
+      { label: 'Dec 14', theme: 'A Son for Zechariah', refs: ['Luke 1:11-17'],
+        reflection: 'An angel told an old priest that his son, John, would turn many hearts back to God and get people ready for the Lord.',
+        question: 'What helps a heart turn back toward God?',
+        prayer: 'God, turn our hearts toward You today. Amen.' },
+      { label: 'Dec 15', theme: 'The Angel Visits Mary', refs: ['Luke 1:26-33'],
+        reflection: 'Gabriel brought a young woman the most astonishing news: she would be the mother of the Son of the Most High.',
+        question: 'How would you feel if an angel showed up with a message for you?',
+        prayer: 'Lord, help us trust You even when Your plans surprise us. Amen.' },
+      { label: 'Dec 16', theme: 'Let It Be to Me', refs: ['Luke 1:34-38'],
+        reflection: 'Mary didn’t fully understand, but she said yes: “Let it be to me according to your word.” Faith trusts before it sees.',
+        question: 'What is something hard we can choose to trust God with right now?',
+        prayer: 'Give us hearts like Mary’s, ready to say yes to You. Amen.' },
+      { label: 'Dec 17', theme: 'Mary’s Song', refs: ['Luke 1:46-55'],
+        reflection: 'Mary burst into praise, celebrating a God who lifts up the humble and fills the hungry with good things.',
+        question: 'What is something you can praise God for today?',
+        prayer: 'Our souls magnify You, Lord. You are great and good. Amen.' },
+      { label: 'Dec 18', theme: 'Zechariah’s Song', refs: ['Luke 1:76-79'],
+        reflection: 'When John was born, his father praised God for the sunrise about to dawn — Jesus, light for all who sit in darkness.',
+        question: 'How does Jesus bring light into dark or hard times?',
+        prayer: 'Shine Your light on us, Lord, and guide our feet into peace. Amen.' },
+      { label: 'Dec 19', theme: 'Joseph’s Dream', refs: ['Matthew 1:18-25'],
+        reflection: 'Joseph chose faith over fear, taking Mary as his wife and naming the child Jesus — “the Lord saves.”',
+        question: 'When is it hardest to do the right thing, like Joseph did?',
+        prayer: 'Lord, give us courage to obey You even when it’s hard. Amen.' },
+      { label: 'Dec 20', theme: 'The Long Journey', refs: ['Luke 2:1-5'],
+        reflection: 'A decree from a faraway emperor sent Joseph and Mary to Bethlehem — exactly where the prophet said the Messiah would be born.',
+        question: 'How does it feel to know God was at work through ordinary events?',
+        prayer: 'Thank You, God, that nothing can stop Your good plans. Amen.' },
+      { label: 'Dec 21', theme: 'Christ Is Born', refs: ['Luke 2:6-7'],
+        reflection: 'The King of the universe entered the world in a borrowed stable and a feeding trough. God came humble, and God came close.',
+        question: 'Why do you think Jesus was born in such a lowly place?',
+        prayer: 'Welcome, Lord Jesus. Thank You for coming so near to us. Amen.' },
+      { label: 'Dec 22', theme: 'Good News of Great Joy', refs: ['Luke 2:8-14'],
+        reflection: 'The first to hear were ordinary shepherds. Heaven lit up the night sky: a Savior has been born!',
+        question: 'Who is someone we could share the good news of Jesus with?',
+        prayer: 'Glory to God in the highest! Fill us with Your joy. Amen.' },
+      { label: 'Dec 23', theme: 'The Shepherds Worship', refs: ['Luke 2:15-20'],
+        reflection: 'The shepherds hurried to see, then went back telling everyone. Meeting Jesus always changes what we do next.',
+        question: 'After we celebrate Jesus, how can we share Him like the shepherds did?',
+        prayer: 'Lord, like the shepherds, help us go and tell others about You. Amen.' },
+      { label: 'Dec 24', theme: 'The Word Became Flesh', refs: ['John 1:1-5', 'John 1:14'],
+        reflection: 'Here is the wonder of Christmas: the eternal Word who made all things became flesh and lived among us, full of grace and truth.',
+        question: 'What does it mean to you that God became one of us?',
+        prayer: 'Thank You, Jesus, for leaving heaven to be with us. We worship You. Amen.' },
+    ],
+  },
+  {
+    id: 'week',
+    name: 'One week',
+    length: '7 days · Dec 18–24',
+    blurb: 'The heart of the Christmas story in seven evenings, the week leading up to Christmas.',
+    readings: [
+      { label: 'Dec 18', theme: 'A Child Is Promised', refs: ['Isaiah 9:6-7'],
+        reflection: 'Long before the first Christmas, Isaiah named the coming child: Wonderful Counselor, Mighty God, Prince of Peace.',
+        question: 'Which of Jesus’ names means the most to you right now?',
+        prayer: 'Jesus, You are our Prince of Peace. We praise You. Amen.' },
+      { label: 'Dec 19', theme: 'Born in Bethlehem', refs: ['Micah 5:2-4'],
+        reflection: 'God chose the little town of Bethlehem for the birth of a ruler who would shepherd His people.',
+        question: 'Why do you think God loves to use small, ordinary things?',
+        prayer: 'Thank You, God, for doing great things in humble places. Amen.' },
+      { label: 'Dec 20', theme: 'The Angel Visits Mary', refs: ['Luke 1:26-38'],
+        reflection: 'Gabriel’s news was overwhelming, yet Mary answered with trust: “Let it be to me according to your word.”',
+        question: 'What is something we can trust God with, even without understanding it?',
+        prayer: 'Give us hearts like Mary’s, ready to say yes to You. Amen.' },
+      { label: 'Dec 21', theme: 'Joseph’s Dream', refs: ['Matthew 1:18-25'],
+        reflection: 'Joseph chose faith over fear and named the child Jesus — “the Lord saves.”',
+        question: 'When is it hard to do the right thing, like Joseph did?',
+        prayer: 'Lord, give us courage to obey You even when it’s hard. Amen.' },
+      { label: 'Dec 22', theme: 'Christ Is Born', refs: ['Luke 2:1-7'],
+        reflection: 'The King of the universe was born in a stable and laid in a feeding trough. God came humble and close.',
+        question: 'Why do you think Jesus came into the world so quietly?',
+        prayer: 'Welcome, Lord Jesus. Thank You for coming so near to us. Amen.' },
+      { label: 'Dec 23', theme: 'Good News of Great Joy', refs: ['Luke 2:8-20'],
+        reflection: 'Heaven announced the Savior to ordinary shepherds, who ran to see Him and then told everyone.',
+        question: 'Who could we share the good news of Jesus with this week?',
+        prayer: 'Glory to God in the highest! Help us go and tell. Amen.' },
+      { label: 'Dec 24', theme: 'The Word Became Flesh', refs: ['John 1:1-5', 'John 1:14'],
+        reflection: 'The wonder of Christmas: the eternal Word became flesh and lived among us, full of grace and truth.',
+        question: 'What does it mean to you that God became one of us?',
+        prayer: 'Thank You, Jesus, for leaving heaven to be with us. We worship You. Amen.' },
+    ],
+  },
+  {
+    id: 'eve',
+    name: 'Christmas Eve',
+    length: 'One sitting · ~20 min',
+    blurb: 'The whole Christmas story read straight through in one sitting — perfect for Christmas Eve. Pause at each part to talk and pray, or read it all in one go.',
+    readings: [
+      { theme: '1. The Promise', refs: ['Isaiah 9:6-7'],
+        reflection: 'The story begins centuries early, with a promise: a child would be born who is the Mighty God and Prince of Peace.',
+        question: 'What were God’s people waiting and hoping for?',
+        prayer: 'Thank You, Lord, for keeping every promise. Amen.' },
+      { theme: '2. The Angel’s Message', refs: ['Luke 1:26-38'],
+        reflection: 'God sent Gabriel to Mary, and she trusted Him with news that would change the world.',
+        question: 'How did Mary respond to God’s surprising plan?',
+        prayer: 'Give us hearts ready to trust You, like Mary’s. Amen.' },
+      { theme: '3. Joseph Obeys', refs: ['Matthew 1:18-25'],
+        reflection: 'Joseph set aside his fear and obeyed God, taking Mary as his wife and naming the child Jesus.',
+        question: 'What did it cost Joseph to obey God?',
+        prayer: 'Lord, give us courage to follow You. Amen.' },
+      { theme: '4. The Birth & the Shepherds', refs: ['Luke 2:1-20'],
+        reflection: 'The Savior is born in Bethlehem, and heaven bursts into the night to tell the shepherds the good news of great joy.',
+        question: 'What stands out to you about the night Jesus was born?',
+        prayer: 'Glory to God in the highest! We worship You, Lord Jesus. Amen.' },
+      { theme: '5. The Word Became Flesh', refs: ['John 1:1-14'],
+        reflection: 'John lifts the curtain: the baby in the manger is the eternal Word, the Light of the world, come to live among us.',
+        question: 'What does it mean to you that God became one of us?',
+        prayer: 'Thank You, Jesus, for coming to be our Light and our Savior. Amen.' },
+    ],
+  },
+  {
+    id: 'morning',
+    name: 'Christmas morning',
+    length: 'Single reading · ~5 min',
+    blurb: 'One short reading to open Christmas morning together before the day begins.',
+    readings: [
+      { theme: 'Christ Is Born!', refs: ['Luke 2:1-20'],
+        reflection: 'Before the gifts and the busyness, we stop to remember the best gift of all — the Savior born for us, announced by angels and worshiped by shepherds.',
+        question: 'What are you most thankful for about Jesus this Christmas?',
+        prayer: 'Happy birthday, Lord Jesus! Thank You for coming for us. Help us keep You at the center of this day. Amen.' },
+    ],
+  },
+]

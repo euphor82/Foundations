@@ -13,6 +13,7 @@ import { CALENDAR } from '../categories/church-calendar/data'
 import { QUESTIONS } from '../categories/apologetics/data'
 import { CATECHISM } from '../categories/apologetics/catechism'
 import { POINTS as GOSPEL_POINTS, ROMANS_ROAD, RESPOND, ONE_SENTENCE, ENCOURAGE } from '../categories/gospel/data'
+import { PLANS as OTHER_PLANS } from '../categories/other/data'
 
 export interface SearchResult {
   section: string
@@ -100,12 +101,16 @@ const INDEX: SearchResult[] = [
     section: 'Sharing the Good News', label: p.title, sub: 'Encouragement',
     to: '/gospel', hay: lc('encouragement next steps new christian grow', p.title, p.summary, p.points.join(' '), p.verses.join(' '), 'read bible daily church pray'),
   })),
+  ...OTHER_PLANS.map((p) => ({
+    section: 'Other', label: `Christmas Reading Plan — ${p.name}`, sub: p.length,
+    to: '/other', hay: lc('christmas reading plan advent family devotional table', p.name, p.length, p.blurb, p.readings.map((r) => r.theme).join(' ')),
+  })),
 ]
 
 /** Section display order for grouping results. */
 export const SECTION_ORDER = [
   'Book by Book', 'Bible Characters', 'Bible Stories', 'Timeline', 'Church History',
-  'Church Calendar', 'Religions', 'Denominations', 'Apologetics', 'Sharing the Good News', 'Glossary',
+  'Church Calendar', 'Religions', 'Denominations', 'Apologetics', 'Sharing the Good News', 'Glossary', 'Other',
 ]
 
 /** Search the index. Pass `sections` to restrict to those section names;

@@ -10,6 +10,7 @@ import { DenominationsView } from './denominations/DenominationsView'
 import { ApologeticsView } from './apologetics/ApologeticsView'
 import { GospelView } from './gospel/GospelView'
 import { GlossaryView } from './glossary/GlossaryView'
+import { OtherView } from './other/OtherView'
 import { store } from '../lib/store'
 import { TOTAL_BOOKS } from './books/data'
 import { TOTAL_STORIES } from './stories/data'
@@ -164,6 +165,17 @@ export const CATEGORIES: Category[] = [
     accent: '#C0433D',
     tagline: 'The Gospel Message',
     element: <GospelView />,
+  },
+  {
+    id: 'other',
+    group: 'Reference',
+    path: '/other',
+    title: 'Other',
+    icon: '✨',
+    blurb: 'Extra and seasonal resources — starting with a family Christmas reading plan.',
+    accent: '#B2472F',
+    tagline: 'Seasonal & extras',
+    element: <OtherView />,
   },
 ]
 
