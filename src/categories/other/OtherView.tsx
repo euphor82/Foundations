@@ -14,26 +14,19 @@ const ITEMS = [
   { id: 'christmas', icon: '🎄', title: 'Christmas Reading Plan', sub: 'Family readings for the table · 4 lengths' },
 ]
 
-/** Today as a "Dec N" label, only during December (so the right day auto-opens). */
-function todayLabel(): string | null {
-  const d = new Date()
-  return d.getMonth() === 11 ? `Dec ${d.getDate()}` : null
-}
-
 function ReadingCard({
-  r, done, toggle, defaultOpen,
-}: { r: Reading; done: boolean; toggle: () => void; defaultOpen: boolean }) {
-  const [open, setOpen] = useState(defaultOpen)
+  r, open, onToggleOpen, done, onToggleDone,
+}: { r: Reading; open: boolean; onToggleOpen: () => void; done: boolean; onToggleDone: () => void }) {
   return (
     <div className={`rp-card${done ? ' done' : ''}${open ? ' open' : ''}`}>
       <div className="rp-head">
         <button
           className={`rp-check${done ? ' on' : ''}`}
-          onClick={toggle}
+          onClick={onToggleDone}
           aria-pressed={done}
           aria-label={done ? 'Mark not read' : 'Mark read'}
         >{done ? '✓' : ''}</button>
-        <button className="rp-headmain" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
+        <button className="rp-headmain" onClick={onToggleOpen} aria-expanded={open}>
           <span className="rp-headtxt">
             {r.label && <span className="rp-day">{r.label}</span>}
             <span className="rp-theme">{r.theme}</span>
@@ -69,13 +62,18 @@ function ReadingCard({
 }
 
 function Plan({ plan, done, setDone }: { plan: ReadingPlan; done: Done; setDone: (d: Done) => void }) {
-  const today = todayLabel()
-  const few = plan.readings.length <= 5
+  // Readings start collapsed; one button expands/collapses them all.
+  const [open, setOpen] = useState<Record<number, boolean>>({})
   const total = plan.readings.length
   const readCount = plan.readings.filter((_, i) => done[`${plan.id}:${i}`]).length
   const pct = total ? Math.round((readCount / total) * 100) : 0
+  const allOpen = plan.readings.every((_, i) => open[i])
 
-  const toggle = (id: string) => {
+  const toggleAll = () =>
+    setOpen(allOpen ? {} : Object.fromEntries(plan.readings.map((_, i) => [i, true])))
+  const toggleOne = (i: number) => setOpen((o) => ({ ...o, [i]: !o[i] }))
+
+  const toggleDone = (id: string) => {
     const next = { ...done }
     if (next[id]) delete next[id]
     else next[id] = true
@@ -89,18 +87,19 @@ function Plan({ plan, done, setDone }: { plan: ReadingPlan; done: Done; setDone:
         <span className="rp-count">{readCount} of {total} read</span>
       </div>
       <p className="rp-blurb">{plan.blurb}</p>
-      {plan.readings.map((r, i) => {
-        const id = `${plan.id}:${i}`
-        return (
-          <ReadingCard
-            key={id}
-            r={r}
-            done={!!done[id]}
-            toggle={() => toggle(id)}
-            defaultOpen={few || (!!r.label && r.label === today)}
-          />
-        )
-      })}
+      <div className="rp-controls">
+        <button className="rp-expand" onClick={toggleAll}>{allOpen ? 'Collapse all' : 'Expand all'}</button>
+      </div>
+      {plan.readings.map((r, i) => (
+        <ReadingCard
+          key={i}
+          r={r}
+          open={!!open[i]}
+          onToggleOpen={() => toggleOne(i)}
+          done={!!done[`${plan.id}:${i}`]}
+          onToggleDone={() => toggleDone(`${plan.id}:${i}`)}
+        />
+      ))}
       <p className="rp-web">Passages shown in the World English Bible (public domain). Tap a reference to open it in the ESV.</p>
     </>
   )
@@ -131,7 +130,8 @@ function Christmas() {
         ))}
       </div>
 
-      <Plan plan={plan} done={done} setDone={setDone} />
+      {/* key by plan so switching length resets everything collapsed */}
+      <Plan key={plan.id} plan={plan} done={done} setDone={setDone} />
     </>
   )
 }

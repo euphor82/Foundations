@@ -42,6 +42,15 @@
 .rp-count { font-size: 11.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
 .rp-blurb { font-size: 13px; color: var(--muted); margin: 0 2px 10px; line-height: 1.5; }
 
+/* expand / collapse all */
+.rp-controls { display: flex; justify-content: flex-end; margin: 0 0 8px; }
+.rp-expand {
+  font-size: 12px; font-weight: 700; color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 9%, var(--card));
+  border: 1px solid var(--gilt); border-radius: 99px; padding: 6px 14px;
+}
+.rp-expand:active { background: color-mix(in srgb, var(--gold) 16%, var(--card)); }
+
 /* a reading card */
 .rp-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 8px; overflow: hidden; box-shadow: var(--shadow); }
 .rp-card.open { border-color: color-mix(in srgb, var(--gold) 40%, var(--line)); }
