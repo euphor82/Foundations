@@ -2,6 +2,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import type { CSSProperties } from 'react'
 import { categoryByPath } from '../categories/registry'
 import { Logo } from './Logo'
+import { SyncBadge } from './SyncBadge'
 
 /** Clean line-drawn gear (emoji ⚙ renders inconsistently across devices). */
 const GearIcon = ({ size = 18 }: { size?: number }) => (
@@ -57,13 +58,16 @@ export function Header() {
         ) : (
           <Logo />
         )}
-        <div>
+        <div className="httl">
           <h1>{title}</h1>
           <p>{subtitle}</p>
         </div>
-        {!isSettings && (
-          <Link className="iconbtn spacer" to="/settings" aria-label="Settings"><GearIcon /></Link>
-        )}
+        <div className="brand-right">
+          <SyncBadge />
+          {!isSettings && (
+            <Link className="iconbtn" to="/settings" aria-label="Settings"><GearIcon /></Link>
+          )}
+        </div>
       </div>
     </header>
   )
