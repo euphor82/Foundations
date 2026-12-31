@@ -57,3 +57,10 @@
   border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
 }
 .sync-input:focus { outline: none; border-color: var(--gilt); box-shadow: 0 0 0 3px color-mix(in srgb, var(--gilt) 18%, transparent); }
+
+/* daily reminder */
+.set-time {
+  font-size: 16px; font-weight: 600; color: var(--ink); background: var(--card);
+  border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; min-width: 0;
+}
+.set-time:focus { outline: none; border-color: var(--gilt); box-shadow: 0 0 0 3px color-mix(in srgb, var(--gilt) 18%, transparent); }

@@ -2,10 +2,116 @@ import { useEffect, useState } from 'react'
 import { useSettings, type ThemeMode, type TextSize } from '../lib/settings'
 import { store } from '../lib/store'
 import { syncStatus, enableSync, disableSync, syncNow, newCode, replaceRemote, type SyncStatus } from '../lib/sync'
+import {
+  reminderState, enableReminders, disableReminders, updateReminderTime, sendTestNotification,
+  isPushSupported, needsInstall, DEFAULT_TIME,
+} from '../lib/push'
 import { TOTAL_BOOKS } from '../categories/books/data'
 import './settings.css'
 
-const APP_VERSION = '1.1'
+const APP_VERSION = '1.2'
+
+/* ---- daily reading reminder (web push) ---- */
+function prettyTime(hhmm: string): string {
+  const [h, m] = hhmm.split(':').map(Number)
+  const ampm = h >= 12 ? 'PM' : 'AM'
+  const h12 = h % 12 === 0 ? 12 : h % 12
+  return `${h12}:${String(m).padStart(2, '0')} ${ampm}`
+}
+
+function RemindersCard() {
+  const [on, setOn] = useState<boolean>(() => reminderState().on)
+  const [time, setTime] = useState<string>(() => reminderState().time || DEFAULT_TIME)
+  const [busy, setBusy] = useState(false)
+  const [msg, setMsg] = useState('')
+  const [err, setErr] = useState('')
+  const supported = isPushSupported()
+  const mustInstall = needsInstall()
+
+  const flash = (m: string) => { setMsg(m); setErr(''); window.setTimeout(() => setMsg(''), 3500) }
+  const fail = (m: string) => { setErr(m); setMsg('') }
+
+  const turnOn = async () => {
+    setBusy(true); setErr(''); setMsg('')
+    try { await enableReminders(time); setOn(true); flash(`Daily reminder set for ${prettyTime(time)}.`) }
+    catch (e) { fail(e instanceof Error ? e.message : 'Could not turn on reminders.') }
+    finally { setBusy(false) }
+  }
+  const turnOff = async () => {
+    setBusy(true); setErr(''); setMsg('')
+    try { await disableReminders(); setOn(false); flash('Daily reminder turned off.') }
+    catch { fail('Could not turn off reminders.') }
+    finally { setBusy(false) }
+  }
+  const onTimeChange = async (v: string) => {
+    setTime(v)
+    if (on) {
+      try { await updateReminderTime(v); flash(`Reminder moved to ${prettyTime(v)}.`) }
+      catch { fail('Could not update the time.') }
+    }
+  }
+  const test = async () => {
+    setBusy(true); setErr(''); setMsg('')
+    try { await sendTestNotification(); flash('Test sent — it should arrive on this device in a moment.') }
+    catch (e) { fail(e instanceof Error ? e.message : 'Could not send a test.') }
+    finally { setBusy(false) }
+  }
+
+  return (
+    <div className="set-group">
+      <div className="set-title">Daily reading reminder</div>
+      <div className="set-card">
+        {!supported ? (
+          <div className="set-sub">
+            Reminders aren’t supported in this browser. Open Foundations as the installed app
+            (added to your Home Screen) to use notifications.
+          </div>
+        ) : mustInstall ? (
+          <div className="set-sub">
+            On iPhone and iPad, notifications work only when Foundations is added to your Home
+            Screen. In Safari, tap the <b>Share</b> button → <b>Add to Home Screen</b>, then open it
+            from there and come back to turn reminders on.
+          </div>
+        ) : (
+          <>
+            <div className="set-sub">
+              A gentle nudge each day to open your reading plan. You choose the time; it arrives
+              even when the app is closed.
+            </div>
+            <div className="set-row" style={{ marginTop: 4 }}>
+              <div>
+                <div className="set-label">Remind me at</div>
+                <div className="set-sub" style={{ margin: 0 }}>{prettyTime(time)} every day</div>
+              </div>
+              <input
+                className="set-time"
+                type="time"
+                value={time}
+                onChange={(e) => onTimeChange(e.target.value)}
+                aria-label="Reminder time"
+              />
+            </div>
+            <div className="set-actions" style={{ marginTop: 14 }}>
+              {on ? (
+                <>
+                  <button className="set-btn" onClick={test} disabled={busy}>Send test notification</button>
+                  <button className="set-btn danger" onClick={turnOff} disabled={busy}>Turn off</button>
+                </>
+              ) : (
+                <button className="set-btn primary" onClick={turnOn} disabled={busy}>
+                  {busy ? 'Setting up…' : 'Turn on daily reminder'}
+                </button>
+              )}
+            </div>
+            {on ? <div className="set-sub" style={{ marginTop: 10, marginBottom: 0 }}>Reminders are on.</div> : null}
+          </>
+        )}
+        {msg ? <div className="set-sub" style={{ color: 'var(--accent, inherit)', marginBottom: 0 }}>{msg}</div> : null}
+        {err ? <div className="set-sub" style={{ color: 'var(--danger)', marginBottom: 0 }}>{err}</div> : null}
+      </div>
+    </div>
+  )
+}
 
 /* ---- cross-device sync ---- */
 function SyncCard() {
@@ -204,6 +310,8 @@ export function SettingsView() {
       </div>
 
       <SyncCard />
+
+      <RemindersCard />
 
       <div className="set-group">
         <div className="set-title">Your data</div>
