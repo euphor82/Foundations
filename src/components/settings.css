@@ -40,3 +40,20 @@
   border: 1px solid var(--gilt); color: var(--gold); border-radius: 10px; padding: 9px 12px;
   font-size: 12.5px; font-weight: 600; margin: 4px 0 8px; text-align: center;
 }
+
+/* cross-device sync */
+.set-btn.primary { background: var(--gold); border-color: var(--gold); color: #fff; }
+.set-btn.primary:active { filter: brightness(.95); }
+.sync-code-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.sync-code {
+  flex: 1; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 16px; font-weight: 700;
+  letter-spacing: 1px; color: var(--gold); background: color-mix(in srgb, var(--gold) 9%, var(--card));
+  border: 1px solid var(--gilt); border-radius: 10px; padding: 10px 12px; text-align: center; user-select: all;
+}
+.sync-connect { display: flex; gap: 8px; margin-top: 8px; }
+.sync-input {
+  flex: 1; min-width: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px;
+  letter-spacing: .5px; text-transform: uppercase; color: var(--ink); background: var(--card);
+  border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
+}
+.sync-input:focus { outline: none; border-color: var(--gilt); box-shadow: 0 0 0 3px color-mix(in srgb, var(--gilt) 18%, transparent); }

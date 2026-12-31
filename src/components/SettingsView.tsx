@@ -1,10 +1,84 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useSettings, type ThemeMode, type TextSize } from '../lib/settings'
 import { store } from '../lib/store'
+import { syncStatus, enableSync, disableSync, syncNow, newCode, replaceRemote, type SyncStatus } from '../lib/sync'
 import { TOTAL_BOOKS } from '../categories/books/data'
 import './settings.css'
 
 const APP_VERSION = '1.1'
+
+/* ---- cross-device sync ---- */
+function SyncCard() {
+  const [st, setSt] = useState<SyncStatus>(() => syncStatus())
+  const [codeInput, setCodeInput] = useState('')
+  const [copied, setCopied] = useState(false)
+  const [err, setErr] = useState('')
+
+  useEffect(() => {
+    const h = (e: Event) => setSt((e as CustomEvent).detail as SyncStatus)
+    window.addEventListener('fdn:sync-status', h)
+    return () => window.removeEventListener('fdn:sync-status', h)
+  }, [])
+
+  const turnOn = async () => { setErr(''); try { await enableSync(newCode()) } catch { setErr('Could not start sync.') } }
+  const connect = async () => {
+    setErr('')
+    try { await enableSync(codeInput); setCodeInput('') }
+    catch { setErr('That code doesn’t look right. It looks like FND-XXXX-XXXX-XXXX.') }
+  }
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(st.code); setCopied(true); window.setTimeout(() => setCopied(false), 1500) } catch { /* ignore */ }
+  }
+  const lastLabel = st.lastAt ? `Last synced ${new Date(st.lastAt).toLocaleString()}` : 'Not synced yet'
+
+  return (
+    <div className="set-group">
+      <div className="set-title">Sync across devices</div>
+      <div className="set-card">
+        {st.on ? (
+          <>
+            <div className="set-label">Sync is on</div>
+            <div className="set-sub">Enter this code on your other device (Settings → Sync across devices → “I have a code”) to read your progress there too.</div>
+            <div className="sync-code-row">
+              <span className="sync-code">{st.code}</span>
+              <button className="set-btn" onClick={copy}>{copied ? 'Copied' : 'Copy'}</button>
+            </div>
+            <div className="set-row" style={{ marginTop: 12 }}>
+              <div className="set-sub" style={{ margin: 0 }}>{st.busy ? 'Syncing…' : lastLabel}</div>
+              <button className="set-btn" onClick={() => syncNow()} disabled={st.busy}>Sync now</button>
+            </div>
+            {st.error ? <div className="set-sub" style={{ color: 'var(--danger)' }}>Last sync failed — it’ll retry automatically.</div> : null}
+            <hr className="set-hr" />
+            <button className="set-btn danger" onClick={disableSync}>Turn off sync on this device</button>
+          </>
+        ) : (
+          <>
+            <div className="set-sub">Keep your reading progress, check-offs, and settings in step across your phone and iPad — with a simple code, no account needed.</div>
+            <div className="set-actions">
+              <button className="set-btn primary" onClick={turnOn}>Turn on sync</button>
+            </div>
+            <hr className="set-hr" />
+            <div className="set-label">I have a code</div>
+            <div className="set-sub">Already turned on sync on another device? Enter its code here.</div>
+            <div className="sync-connect">
+              <input
+                className="sync-input"
+                placeholder="FND-XXXX-XXXX-XXXX"
+                value={codeInput}
+                autoCapitalize="characters"
+                autoCorrect="off"
+                spellCheck={false}
+                onChange={(e) => setCodeInput(e.target.value)}
+              />
+              <button className="set-btn" onClick={connect} disabled={!codeInput.trim()}>Connect</button>
+            </div>
+          </>
+        )}
+        {err ? <div className="set-sub" style={{ color: 'var(--danger)' }}>{err}</div> : null}
+      </div>
+    </div>
+  )
+}
 
 /* ---- backup helpers (all fdn.* localStorage keys) ---- */
 function collectBackup(): string {
@@ -96,6 +170,7 @@ export function SettingsView() {
   const resetProgress = () => {
     if (!window.confirm('Reset your reading progress? This clears which books you’ve marked as read on this device.')) return
     store.set('books.read', [])
+    replaceRemote()
     flash('Reading progress reset. Reloading…')
     window.setTimeout(() => location.reload(), 700)
   }
@@ -128,6 +203,8 @@ export function SettingsView() {
         </div>
       </div>
 
+      <SyncCard />
+
       <div className="set-group">
         <div className="set-title">Your data</div>
         <div className="set-card">
@@ -142,7 +219,7 @@ export function SettingsView() {
           <hr className="set-hr" />
 
           <div className="set-label">Backup &amp; restore</div>
-          <div className="set-sub">Your progress and settings live only on this device. Save a backup to move them to another device or keep them safe.</div>
+          <div className="set-sub">A one-time copy of your progress and settings. (For automatic syncing, use “Sync across devices” above.)</div>
           <div className="set-actions">
             <button className="set-btn" onClick={exportBackup}>Export backup</button>
             <button className="set-btn" onClick={copyBackup}>Copy</button>

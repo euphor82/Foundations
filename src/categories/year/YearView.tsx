@@ -71,6 +71,7 @@ export function YearView() {
   const reset = () => {
     if (!window.confirm('Clear all your check-offs for this reading plan? This can’t be undone.')) return
     setDone({})
+    try { window.dispatchEvent(new Event('fdn:sync-replace')) } catch { /* ignore */ }
   }
 
   return (
