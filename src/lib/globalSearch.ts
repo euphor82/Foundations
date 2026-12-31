@@ -105,6 +105,10 @@ const INDEX: SearchResult[] = [
     section: 'Other', label: `Christmas Reading Plan — ${p.name}`, sub: p.length,
     to: '/other?item=christmas', hay: lc('christmas reading plan advent family devotional table', p.name, p.length, p.blurb, p.readings.map((r) => r.theme).join(' ')),
   })),
+  {
+    section: 'Book by Book', label: 'Bible in a Year', sub: 'Reading plan',
+    to: '/year', hay: lc('bible in a year reading plan chronological 300 readings daily check off through the bible one year'),
+  },
 ]
 
 /** Section display order for grouping results. */

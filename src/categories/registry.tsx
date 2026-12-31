@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { BooksView } from './books/BooksView'
 import { CharactersView } from './characters/CharactersView'
 import { StoriesView } from './stories/StoriesView'
+import { YearView } from './year/YearView'
 import { TimelineView } from './timeline/TimelineView'
 import { ChurchHistoryView } from './church-history/ChurchHistoryView'
 import { ChurchCalendarView } from './church-calendar/ChurchCalendarView'
@@ -77,6 +78,21 @@ export const CATEGORIES: Category[] = [
     tagline: 'Events, miracles, parables',
     element: <StoriesView />,
     badge: () => `${TOTAL_STORIES} stories`,
+  },
+  {
+    id: 'year',
+    group: 'Scripture',
+    path: '/year',
+    title: 'Bible in a Year',
+    icon: '🗓️',
+    blurb: 'A one-year chronological reading plan through the whole Bible, with a daily check-off.',
+    accent: '#35718F',
+    tagline: 'Chronological · 300 readings',
+    element: <YearView />,
+    badge: () => {
+      const done = store.get<Record<string, true>>('scripture.year.done', {})
+      return `${Object.keys(done).length} of 300 read`
+    },
   },
   {
     id: 'timeline',
