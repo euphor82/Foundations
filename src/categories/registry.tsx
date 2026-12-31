@@ -42,6 +42,21 @@ export interface Category {
  * Adding a future category = add one entry here + its module folder. */
 export const CATEGORIES: Category[] = [
   {
+    id: 'year',
+    group: 'Scripture',
+    path: '/year',
+    title: 'A Guided Tour Through God’s Word',
+    icon: '🗓️',
+    blurb: 'A one-year chronological reading plan through the whole Bible, with a daily check-off.',
+    accent: '#35718F',
+    tagline: 'One-year reading plan · 300 readings',
+    element: <YearView />,
+    badge: () => {
+      const done = store.get<Record<string, true>>('scripture.year.done', {})
+      return `${Object.keys(done).length} of 300 read`
+    },
+  },
+  {
     id: 'books',
     group: 'Scripture',
     path: '/books',
@@ -78,21 +93,6 @@ export const CATEGORIES: Category[] = [
     tagline: 'Events, miracles, parables',
     element: <StoriesView />,
     badge: () => `${TOTAL_STORIES} stories`,
-  },
-  {
-    id: 'year',
-    group: 'Scripture',
-    path: '/year',
-    title: 'Bible in a Year',
-    icon: '🗓️',
-    blurb: 'A one-year chronological reading plan through the whole Bible, with a daily check-off.',
-    accent: '#35718F',
-    tagline: 'Chronological · 300 readings',
-    element: <YearView />,
-    badge: () => {
-      const done = store.get<Record<string, true>>('scripture.year.done', {})
-      return `${Object.keys(done).length} of 300 read`
-    },
   },
   {
     id: 'timeline',

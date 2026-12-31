@@ -106,8 +106,8 @@ const INDEX: SearchResult[] = [
     to: '/other?item=christmas', hay: lc('christmas reading plan advent family devotional table', p.name, p.length, p.blurb, p.readings.map((r) => r.theme).join(' ')),
   })),
   {
-    section: 'Book by Book', label: 'Bible in a Year', sub: 'Reading plan',
-    to: '/year', hay: lc('bible in a year reading plan chronological 300 readings daily check off through the bible one year'),
+    section: 'Book by Book', label: 'A Guided Tour Through God’s Word', sub: 'One-year reading plan',
+    to: '/year', hay: lc('a guided tour through god’s word bible in a year reading plan chronological 300 readings daily check off through the bible one year'),
   },
 ]
 
