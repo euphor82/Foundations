@@ -1,17 +1,31 @@
 /* Bible-in-a-Year reading plan. Uses theme tokens, so --gold/--gilt follow the
  * section accent set on the .page wrapper. */
 
-.yr-top { display: flex; align-items: center; gap: 10px; margin: 10px 0 10px; }
+.yr-top { display: flex; align-items: center; gap: 10px; margin: 10px 0 8px; }
 .yr-progress { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; }
 .yr-bar { flex: 1; height: 6px; background: color-mix(in srgb, var(--muted) 22%, transparent); border-radius: 99px; overflow: hidden; }
 .yr-bar > i { display: block; height: 100%; width: 0; background: var(--gold); border-radius: 99px; transition: width .35s ease; }
 .yr-count { font-size: 11.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+
+/* reading streak stats */
+.yr-stats { display: flex; gap: 8px; margin: 10px 0 2px; }
+.yr-stat { flex: 1; text-align: center; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 11px 6px; }
+.yr-stat .n { display: block; font-family: var(--serif); font-size: 23px; font-weight: 700; color: var(--gold); line-height: 1; }
+.yr-stat .l { display: block; margin-top: 4px; font-size: 10px; font-weight: 600; letter-spacing: .3px; color: var(--muted); text-transform: uppercase; }
+
+/* controls row (expand all / reset) */
+.yr-controls { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 10px; }
 .yr-expand {
-  flex: 0 0 auto; font-size: 12px; font-weight: 700; color: var(--gold);
+  font-size: 12px; font-weight: 700; color: var(--gold);
   background: color-mix(in srgb, var(--gold) 9%, var(--card));
-  border: 1px solid var(--gilt); border-radius: 99px; padding: 6px 12px; white-space: nowrap;
+  border: 1px solid var(--gilt); border-radius: 99px; padding: 6px 14px; white-space: nowrap;
 }
 .yr-expand:active { background: color-mix(in srgb, var(--gold) 16%, var(--card)); }
+.yr-reset {
+  font-size: 12px; font-weight: 700; color: var(--muted);
+  background: none; border: 1px solid var(--line); border-radius: 99px; padding: 6px 14px; white-space: nowrap;
+}
+.yr-reset:active { background: var(--line); color: var(--ink); }
 
 /* month accordion */
 .yr-month { background: var(--card); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 8px; overflow: hidden; box-shadow: var(--shadow); }
